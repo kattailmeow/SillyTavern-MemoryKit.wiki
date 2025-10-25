@@ -1,4 +1,6 @@
-## Hi hi! Welcome welcome 🥰
+## SillyTavern‐MemoryKit Wiki
+
+Hi hi! Welcome welcome 🥰
 
 > This wiki is for contributors who wants to play with Kat's lovely code xD
 >
