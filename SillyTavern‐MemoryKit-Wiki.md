@@ -8,6 +8,12 @@
 >
 > 需要无脑下载的话请去[项目主页](https://github.com/kattailmeow/SillyTavern-MemoryKit), 那个巨大的READEME.md足够教咱们不码代码地下载更新使用了哈
 
+## Documentation
+
+- **[Architecture Overview](Architecture)**: High-level design and component overview
+- **[API Reference](API-Reference)**: Detailed API documentation for all modules
+- **[Contributing Guidelines](Contributing)**: How to contribute to the project
+
 ## Development Status
 
 **Current Phase**: 1.3 (Message Range Fetcher)  
@@ -30,20 +36,12 @@
 - Feature flags control experimental functionality
 - Configuration is user-customizable via settings
 
-## Development Setup
+## Quick Start
 
-### Prerequisites
-
-- SillyTavern running locally or in Docker
-- Node.js 18+ and pnpm
-- Git (for development)
-
-### Quick Start
-
-1. **Clone the dev repository**:
+1. **Clone the repository**:
    ```bash
-   git clone https://github.com/kattailmeow/SillyTavern-MemoryKit-Dev.git
-   cd SillyTavern-MemoryKit-Dev
+   git clone https://github.com/kattailmeow/SillyTavern-MemoryKit.git
+   cd SillyTavern-MemoryKit
    ```
 
 2. **Install dependencies**:
@@ -53,64 +51,12 @@
 
 3. **Build and test**:
    ```bash
-   # Development build (with debug features)
    pnpm build:dev
-   
-   # Test specific phase
-   node test-phase-1.1.1-1.1.2.js  # (if exists)
    ```
 
-4. **Development workflow**:
-   ```bash
-   # Make changes to src/ files
-   # Build to test
-   pnpm build:dev
-   # Copy dist/ to SillyTavern or mount in Docker
-   ```
-
-### Docker Development
-
-Mount the entire project for live development:
-
-```yaml
-volumes:
-  - "/path/to/SillyTavern-MemoryKit-Dev:/home/node/app/public/scripts/extensions/third-party/memory-dev:ro"
-```
-
-## Project Structure
-
-```
-src/
-├── core/           # Core functionality
-│   ├── config-manager.js      # User settings
-│   ├── feature-flags.js       # Build profiles
-│   ├── message-range-fetcher.js # Token batching
-│   └── timestamp-manager.js   # Dual timestamps
-├── store/          # Storage layer
-│   └── memory-store.js        # IndexedDB operations
-├── schemas/        # Data models
-│   └── default-schema.js      # Object type definitions
-├── integrations/   # SillyTavern bridge
-│   ├── st-bridge.js           # API wrapper
-│   └── sillytavern-integration.js # Extension entry
-├── ui/            # User interface (planned)
-├── workers/       # Web Workers (planned)
-└── prompts/       # LLM templates (planned)
-```
-
-## Build Profiles
-
-- **DEV**: Includes debug features, embeddings, performance monitoring
-- **RELEASE**: Minimal build with only core functionality
-
-### Scripts
-
-```bash
-pnpm dev              # Development build
-pnpm build            # Production build
-pnpm build:dev        # Development build (explicit)
-pnpm build:release    # Production build (explicit)
-```
+4. **Set up SillyTavern**:
+   - Copy `dist/` folder to your SillyTavern extensions directory
+   - Or mount the project directory in Docker
 
 ## License
 
